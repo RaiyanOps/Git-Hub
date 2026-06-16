@@ -1,0 +1,225 @@
+Lesson 13: Merge branches
+1. Create branch
+Branches
+As Atlassians explains, branch represents an independent line of development. We create branches to independently and uninterruptly work on some functionality, which later is merged to the main line.
+
+cd merge
+
+The system prepared a few commits in the background. Let's see them.
+
+git adog
+
+Now we can check what branches we have and also on which branch we currently are.
+
+git branch
+
+Our current branch is pointed by asterisk (and color if enabled).
+
+Ok, we are ready to create and swith to just created branch. We are lazy, so let's do it with one line command.
+
+git checkout -b newbranch
+
+git checkout moves us between branches. When we add -b, a new branch is created.
+
+Are we on proper branch?
+
+git branch
+
+Yes, we are.
+
+By the way, when git branch -r is executed, we list branches from remote. In our case we cannot do it, as we didn't set the remote for our repo.
+
+Let's do some commits.
+
+touch branchfile
+
+echo "this was done on branch!" >> branchfile
+
+git add .
+
+git commit branchfile -m "first commit on branch"
+
+echo "added on branch" >> testfile-02
+
+git commit testfile-02 -m "second commit on branch"
+
+git adog
+
+We see the log is quite flat now. That's ok. In fact, we have this:
+
+git-merge-step1.png
+
+Right, let's make some changes on master and then come back to this branch.
+
+git checkout master
+
+Confirm the proper branch by
+
+git branch and check what we have in log
+
+clear && git adog . Please notice the difference between HEAD pointer when checked on branch or master.
+
+touch testfile-05
+
+echo "this was done on master!" >> testfile-05
+
+git add .
+
+git commit testfile-05 -m "next commit on master"
+
+echo "added on master" >> testfile-01
+
+git commit testfile-01 -m "another commit on master"
+
+git checkout newbranch
+
+echo "another change on branch, again" >> testfile-02
+
+git add .
+
+git commit testfile-02 -m "commit from branch"
+
+git adog
+
+Ok, let's go back to master.
+
+git checkout master
+
+clear && git adog
+
+This is what we have now:
+
+git-merge-step2.png
+
+Ok, now git log shows some trees, at least :) Why?
+
+Simple, there are more changes, done in different time on different branches. The files and content of them started do be different.
+
+The picture shows curent state.
+
+Now we can switch to master and merge changes.
+
+git checkout master
+
+git merge newbranch --no-edit
+
+clear && git adog
+
+And this is the final state. Merge created a new commit to reflect changes caused by the process.
+
+Final status is like on the picture below.
+
+As we finished work on branch, we can delete it
+
+git branch -d newbranch && git branch
+
+
+
+
+
+
+2. Conflicts
+Conflicts
+During the work on two branches it is possible that the changes will be implemented to the same file.
+
+The system prepared the repo, let's see what we have in branch. One file was modified in master and in branch too.
+
+So, let's switch to new repo.
+
+cd ~/merge2
+
+git branch
+
+git adog
+
+git checkout master && git adog
+
+We are ready to merge.
+
+git merge newbranch
+
+Ouch.
+
+What happened?
+
+Well, testfile-02 was updated that way, that different changes are done in the same place.
+
+We need to fix the conflict.
+
+Let's take it easy now. We remove only these things which are pointing the conflict.
+
+cat testfile-02
+
+sed -i '8d' testfile-02 && sed -i '5d' testfile-02 && sed -i '3d' testfile-02 && cat testfile-02
+
+Ok.
+
+git status says, we need to confirm fixes by adding the file to stage again.
+
+git add testfile-02
+
+Now we are ready to finalize merge
+
+git commit -a -m "confirm merge"
+
+git adog - yes, this is what we expected
+
+and what we have in our problematic file?
+
+cat testfile-02
+
+git branch -d newbranch && git branch
+
+
+
+
+
+
+
+
+
+
+
+3. Better approach
+Better approach
+If you work on huge amount of changes, the good practice is to merge the master to your branch before merge to master.
+
+It doesn't help to solve conflicts, but conflict will be on your branch, not master. What is definitelly more confortable for everyone.
+
+Ok, we need to go to the new repo
+
+cd ~/merge3
+
+Ok, we are on the branch, let's do the merge.
+
+git branch
+
+git merge master --no-edit
+
+Yes, we have conflict, but master is still clean.
+
+sed -i '8d' testfile-02 && sed -i '6d' testfile-02 && sed -i '3d' testfile-02 && cat testfile-02
+
+Worth noticing, the center of the conflict (=======) lies in different place than in the example in conflicts lesson.
+
+Now, like last time, we need to stage and commit file.
+
+git status
+
+git add testfile-02
+
+git commit -a -m "merge master to newbranch"
+
+git adog
+
+Ok, we fixed problems, and we are ready to merge our changes on master.
+
+git checkout master
+
+git merge newbranch --no-edit
+
+git adog
+
+So, we completed our merge.
+
+git branch -d newbranch && git branch

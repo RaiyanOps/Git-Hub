@@ -1,0 +1,43 @@
+Lesson 1: Install git on Ubuntu:
+````````````````````````````````
+
+1. Check the packages
+Check your system
+First, let's see if we have Git installed. We can do it on different ways
+
+* dpkg -l | grep git
+
+The ii in the list means (if there are packages installed, you should see this mark) that the package is correctly installed and available.
+
+* apt list git -a
+
+* apt-cache pkgnames git
+
+or... Just try run git command :D
+
+As you can see, Git is installed, but nevertheless, we'll try to install it again
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+2. Install git package
+
+In order to install Git, you can use multiple ways, we will use apt command.
+
+* apt install -y git
+
+In case if package was installed in the same version, you wil lse notification about it. Sometimes system will communicate the posibility of purging the obsolete files. But now we can skip it.
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+3. Is it installed?
+
+Did we install Git successfully?
+
+Let's check, by running
+
+* git --version
+
+This command will show you version of installed package.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------

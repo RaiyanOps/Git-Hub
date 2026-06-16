@@ -1,0 +1,70 @@
+* git --version                                                                   | show version
+* git config --global --list                                                      | Show configuration
+* git config --global user.name "John Doe"                                        | Set configuration
+* git config --global user.email johndoe@myemail.com                              | Set configuration
+* git config --global core.editor vim                                             | Set configuration
+* git config --list -a ll settings are printed.                                   | Show configuration
+* git config --list --global (- only --global table is listed)                    | Show configuration
+* git config user.name (- selected record is printed.)                            | Show configuration
+* git config --global color.status auto                                           | Set configuration
+* git config --global color.branch auto                                           | Set configuration
+* git config --global color.interactive auto                                      | Set configuration
+* git config --global color.diff auto                                             | Set configuration
+* git config --global alias.adog "log --all --decorate --oneline --graph"         | Set configuration
+* git config --global alias.lg 'log --color --graph --pretty="%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset" --abbrev-commit' 
+* git config --list                                                               | Show configuration
+* git adog                                                                        | View history
+* git add newfile                                                                 | Stage file (track files in the repos)
+* git add .                                                                       | Stage All files in the path
+* git init                                                                        | Initialize repo
+* git status                                                                      | Stage file
+* tree                                                                            | print the repo structure
+* git commit testfile-01                                                          | manual commit via the editor which is mentionde in the config
+* git commit testfile-01 -m "create testfile-01"                                  | commit the changes in the repo
+* git rm --cached testfile-01                                                     | its removed the stagged file changes after the commit the file is not in the repo
+* git rm --cached -r .                                                            | its also do the same but it work not the specific file it does all the file in the directory continously by (.)
+* git log                                                                         | View history
+* git log --oneline                                                               | View history by oneline
+* git log -p                                                                      | its equal to git show command ( show the commit history with differences )
+* git log --stat                                                                  | it print the commit message with status ( while run the git commit it shows the status )
+* git log --graph                                                                 | it print some graphical structure like (tree command)
+* git log --graph --oneline                                                       | it print some graphical structure with oneline commit like
+* git log --graph --pretty="%C(yellow) Hash: %h %C(blue)Date: %ad %C(red) Message: %s " --date=human  |  some colored output
+* git log --graph --pretty=format:"%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset" --abbrev-commit
+* git log --graph --pretty="%ad" --date=short                                     | it print only the date of the commit
+* git log --graph --pretty=format:"%ad" --date=short                              | same as the date format with graphical structure
+* git log --graph --pretty="%ad"                                                  | its shows only the date day month year time 
+* git log --graph --pretty="%at"                                                  | all the same as some format and designed output
+* git log --graph --pretty="%as"                                                  | all the same as some format and designed output
+* git log --graph --pretty="%C(bold blue)%h"                                      | all the same as some format and designed output
+* git log --graph --pretty="%C(bold blue)%h %Cred%s %C(Yellow)by %an"             | all the same as some format and designed output
+* git log --author="John Doe"                                                     | it only print the commit output which is made the mentioned author
+* git log --author="John Doe\|Joe Smith"                                          | you can mention its multiple author via the command
+* git log --grep="JIRA-1234"                                                      | its same as the linux grep command to filter out the commit message have the words 
+* git log -- testfile-01                                                          | its show only the mentioned file commits 
+* git log -- testfile-02 branchfile-01                                            | same as multiple files 
+* git log master..second-branch                                                   | compare the two branches of the commits 
+* git log master..second-branch                                                   | same as 
+* git log --merges                                                                | it will show only the merge commit are there
+* git log --no-merges                                                             | it show except the merge commit 
+* git log --after=2021-4-21                                                       | its show the history of the commit using date (after mentiond date commit are listed)
+* git log --before=2021-4-21                                                      | its show the history of the commit using date (before mentiond date commit are listed)
+* git log --before 2021-4-30 --after=2021-4-1                                     | its show the history of the commit using date (between mentiond date commit are listed)
+* git log --after=yesterday                                                       | its show the history of the commit using date (after yesterday commits are listed)
+* git log -1                                                                      | its will print the commit output. eg 1( it print only one latest commit)
+* git log -3                                                                      | its show 3 latest commit
+* git log -1 --grep="JIRA"                                                        | it show the latest 1 commit have the word jira it will print otherwise not print the output
+* git log -5 --grep="commit" --oneline                                            | same as the above one but it print the output as oneline format
+* git shortlog                                                                    | its print only the commit message by author who the user is commited
+* git checkout testfile-01  (checkout command unmodified the modified file)       | Discarding changes in working directory files
+* git checkout .                                                                  | Discarding changes in working directory files
+* git reset --soft HEAD~1                                                         | Undo commit keep staged
+* git reset --mixed HEAD~2                                                        | Undo commit unstage
+* git reset --hard HEAD~2                                                         | Undo commit delete changes
+* git revert --no-edit HEAD                                                       | Undo with new commit ( with maintain the commit history to redo)
+* git revert --edit HEAD~3                                                        | Undo with new commit ( with maintain the commit history to redo)
+* git diff                                                                        | its show the modification of the files which is in the repo
+* git diff HEAD~1 testfile-01                                                     | its show the specially find the difference in the previous commit and the latest modified 
+* git diff --staged                                                               | its shows once the file is getting stagged, normal git diff command is not shows the changes at the timr --stagged show the diff between commit 
+* git show                                                                        | in this show command work like both git diff & git log command for the lastest modified commit 
+* git                                                                         | 
